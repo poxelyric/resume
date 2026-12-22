@@ -101,6 +101,28 @@ input, select, textarea {
 		background: #312450;
 	}
 
+	body:before {
+		background: #312450;
+		content: '';
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		opacity: 0;
+		pointer-events: none;
+		position: fixed;
+		-moz-transition: opacity 0.35s ease;
+		-webkit-transition: opacity 0.35s ease;
+		-ms-transition: opacity 0.35s ease;
+		transition: opacity 0.35s ease;
+		z-index: 10001;
+	}
+
+		body.is-preload:before,
+		body.is-leaving:before {
+			opacity: 1;
+		}
+
 		body.is-preload *, body.is-preload *:before, body.is-preload *:after {
 			-moz-animation: none !important;
 			-webkit-animation: none !important;
@@ -111,6 +133,17 @@ input, select, textarea {
 			-ms-transition: none !important;
 			transition: none !important;
 		}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		body:before {
+			-moz-transition: none;
+			-webkit-transition: none;
+			-ms-transition: none;
+			transition: none;
+		}
+
+	}
 
 /* Type */
 

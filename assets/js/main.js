@@ -30,6 +30,52 @@
 			}, 100);
 		});
 
+	// Fade between pages without interrupting in-page or external links.
+		var isLeaving = false;
+
+		$(document).on('click', 'a', function(event) {
+
+			var	$this = $(this),
+				href = $this.attr('href'),
+				destination;
+
+			if (event.isDefaultPrevented()
+			||	event.which > 1
+			||	event.metaKey
+			||	event.ctrlKey
+			||	event.shiftKey
+			||	event.altKey
+			||	!href
+			||	$this.attr('download') !== undefined
+			||	($this.attr('target') && $this.attr('target') != '_self'))
+				return;
+
+			destination = document.createElement('a');
+			destination.href = href;
+
+			if (destination.host != window.location.host
+			||	destination.protocol != window.location.protocol
+			||	destination.pathname == window.location.pathname
+			||	isLeaving)
+				return;
+
+			event.preventDefault();
+			isLeaving = true;
+
+			if (window.matchMedia
+			&&	window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				window.location.assign(destination.href);
+				return;
+			}
+
+			$body.addClass('is-leaving');
+
+			window.setTimeout(function() {
+				window.location.assign(destination.href);
+			}, 350);
+
+		});
+
 	// Forms.
 
 		// Hack: Activate non-input submits.

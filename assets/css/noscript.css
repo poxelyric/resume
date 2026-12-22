@@ -6,6 +6,10 @@
 
 /* Spotlights */
 
+	body:before {
+		display: none !important;
+	}
+
 	.spotlights > section > .image:before {
 		opacity: 0 !important;
 	}

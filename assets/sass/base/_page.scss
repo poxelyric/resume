@@ -36,12 +36,40 @@
 	body {
 		background: _palette(bg);
 
+		&:before {
+			background: _palette(bg);
+			content: '';
+			top: 0;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			opacity: 0;
+			pointer-events: none;
+			position: fixed;
+			@include vendor('transition', 'opacity 0.35s ease');
+			z-index: _misc(z-index-base) + 1;
+		}
+
 		// Stops initial animations until page loads.
 			&.is-preload {
+				&:before {
+					opacity: 1;
+				}
+
 				*, *:before, *:after {
 					@include vendor('animation', 'none !important');
 					@include vendor('transition', 'none !important');
 				}
 			}
 
+			&.is-leaving:before {
+				opacity: 1;
+			}
+
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		body:before {
+			@include vendor('transition', 'none');
+		}
 	}
