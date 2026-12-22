@@ -1,0 +1,144 @@
+---
+---
+
+@import "minima";
+
+$ink: #182631;
+$muted: #5a6b77;
+$accent: #087e8b;
+$rule: #dce5e8;
+
+body {
+  color: $ink;
+  background: #f6f8f9;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+
+.wrapper {
+  max-width: 960px;
+}
+
+.site-header {
+  background: #fff;
+  border-top: 3px solid $accent;
+  border-bottom-color: $rule;
+}
+
+.site-title,
+.site-title:visited {
+  color: $ink;
+  font-weight: 700;
+}
+
+.page-content {
+  padding: 42px 0 64px;
+}
+
+.post-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid $rule;
+}
+
+.post-title {
+  color: $ink;
+  font-size: clamp(2.6rem, 7vw, 3.8rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+}
+
+.post-content {
+  padding: 34px 42px;
+  border: 1px solid $rule;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(24, 38, 49, 0.06);
+}
+
+.post-content > p:first-child {
+  margin-top: 0;
+  color: $accent;
+  font-size: 1.12rem;
+}
+
+.post-content h2 {
+  margin: 36px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid $rule;
+  color: $ink;
+  font-size: 1.08rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.post-content h3 {
+  margin: 26px 0 4px;
+  color: $ink;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.post-content h3 + p {
+  margin-top: 0;
+  color: $muted;
+}
+
+.post-content ul {
+  margin-top: 12px;
+  color: $muted;
+}
+
+.post-content li + li {
+  margin-top: 6px;
+}
+
+.post-content strong {
+  color: $ink;
+}
+
+.site-footer {
+  border-top-color: $rule;
+}
+
+a,
+a:visited {
+  color: $accent;
+}
+
+a:hover {
+  color: darken($accent, 8%);
+}
+
+@media (max-width: 600px) {
+  .page-content {
+    padding: 24px 0 40px;
+  }
+
+  .post-content {
+    padding: 24px 20px;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+
+  .site-header,
+  .site-footer {
+    display: none;
+  }
+
+  .page-content {
+    padding: 0;
+  }
+
+  .post-content {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
